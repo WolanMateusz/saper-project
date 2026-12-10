@@ -68,3 +68,56 @@ def draw_board(screen, board, font):   # Rysuje wszystkie pola planszy na ekrani
                 pygame.draw.rect(screen, HIDDEN_COLOR, rect, border_radius=4)
                 if cell.is_flagged:
                     pygame.draw.circle(screen, FLAG_COLOR, rect.center, CELL_SIZE // 5)
+
+def draw_end_message(screen, message, font):
+    """Rysuje prosty pasek informujący o końcu gry."""
+    banner = pygame.Rect(0, screen.get_height() // 2 - 25, screen.get_width(), 50)
+    pygame.draw.rect(screen, BANNER_BG, banner)
+    text = font.render(message, True, (255, 255, 255))
+    text_rect = text.get_rect(center=banner.center)
+    screen.blit(text, text_rect)
+
+
+def run_game():
+    pygame.init()
+    width = COLS * CELL_SIZE
+    height = ROWS * CELL_SIZE
+    screen = pygame.display.set_mode((width, height))
+    pygame.display.set_caption("Saper")
+
+    clock = pygame.time.Clock()
+    font = pygame.font.SysFont("arial", 22, bold=True)
+    banner_font = pygame.font.SysFont("arial", 24, bold=True)
+
+    board = Board(rows=ROWS, cols=COLS, mines_count=MINES)
+    running = True
+
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                coords = get_cell_from_mouse(event.pos)
+                if coords is not None:
+                    row, col = coords
+                    if event.button == 1:
+                        board.reveal_cell(row, col)
+                    elif event.button == 3:
+                        board.toggle_flag(row, col)
+
+        draw_board(screen, board, font)
+
+        if board.game_over:
+            draw_end_message(screen, "Koniec gry - trafiles na mine!", banner_font)
+        elif board.victory:
+            draw_end_message(screen, "Wygrana! Wszystkie bezpieczne pola odkryte!", banner_font)
+
+        pygame.display.flip()
+        clock.tick(60)
+
+    pygame.quit()
+
+
+if _name_ == "_main_":
+    run_game()
