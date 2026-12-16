@@ -20,8 +20,8 @@ class Board:
         self._place_mines()
         self._calculate_neighbors()
 
-        def is_inside(self, row: int, col: int) -> bool:     # Czy wspolzedne mieszcza sie na planszy
-            return 0 <= row < self.rows and 0 <= col < self.cols
+    def is_inside(self, row: int, col: int) -> bool:     # Czy wspolzedne mieszcza sie na planszy
+        return 0 <= row < self.rows and 0 <= col < self.cols
 
     def _place_mines(self):  # Losuje miny na planszy po wlaczeniu gry
         placed = 0
