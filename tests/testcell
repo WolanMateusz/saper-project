@@ -1,0 +1,33 @@
+from src.cell import Cell
+
+
+def test_default_cell_values():
+    cell = Cell()
+    assert cell.is_mine is False
+    assert cell.is_revealed is False
+    assert cell.is_flagged is False
+    assert cell.neighbor_mines == 0
+
+
+def test_reveal_cell():
+    cell = Cell()
+    cell.reveal()
+    assert cell.is_revealed is True
+
+
+def test_flagged_cell_cannot_be_revealed():
+    cell = Cell()
+    cell.toggle_flag()
+    assert cell.is_flagged is True
+
+    cell.reveal()
+    assert cell.is_revealed is False
+
+
+def test_revealed_cell_cannot_toggle_flag():
+    cell = Cell()
+    cell.reveal()
+    assert cell.is_revealed is True
+
+    cell.toggle_flag()
+    assert cell.is_flagged is False
